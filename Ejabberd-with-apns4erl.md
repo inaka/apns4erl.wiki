@@ -17,13 +17,14 @@ To send apns push notifications from ejabberd, following needs to be done:
 * To get it working, my init function in my hook looked like:
 
 `init([Host, Opts]) ->`
-`    ejabberd_hooks:add(offline_message_hook, Host, ?MODULE,`
-                       `send_apns, 50),`
-    `lager:info("Running my module successfully"),`
-    `Now = lists:flatten(io_lib:format("~p", [calendar:local_time()])),`
-    `ok = apns:start(),`
-    `{StatusCon, Pid} = apns:connect(?TEST_CONNECTION, fun log_error/2, fun log_feedback/1),`
-    `case StatusCon of`
+
+    `ejabberd_hooks:add(offline_message_hook, Host, ?MODULE,`
+                       send_apns, 50),
+    lager:info("Running my module successfully"),
+    Now = lists:flatten(io_lib:format("~p", [calendar:local_time()])),
+    ok = apns:start(),
+    {StatusCon, Pid} = apns:connect(?TEST_CONNECTION, fun log_error/2, fun log_feedback/1),
+    case StatusCon of
       ok ->
         error_logger:error_msg("Successfully Started connection", []);
       _ ->
@@ -42,7 +43,6 @@ To send apns push notifications from ejabberd, following needs to be done:
         ok
     end,
     {ok, {}}.
-
 
 
 At the time of writing this article, I was not fully done with the project but I still wanted to share before I forget.
